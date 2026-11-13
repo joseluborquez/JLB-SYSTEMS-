@@ -63,6 +63,9 @@ export default function CalculadoraIA() {
                 <span className="text-[11px] leading-tight text-dim">
                   {m.modeloNombre}
                 </span>
+                <span className="text-[10px] leading-tight tracking-[0.02em] text-dim uppercase">
+                  {m.nivel}
+                </span>
               </button>
             );
           })}

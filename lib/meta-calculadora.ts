@@ -9,8 +9,11 @@
 //
 // Importante: Meta cobra por MENSAJE desde el 1 de julio de 2025, no por
 // conversación de 24h como antes. Las respuestas libres del agente (categoría
-// "service") son gratis hasta el 30/09/2026 y pasan a cobrarse desde el
-// 01/10/2026, a la misma tarifa que utility/authentication — ver COSTOS.md.
+// "service") se cobran desde el 01/10/2026, a la misma tarifa que
+// utility/authentication — ver COSTOS.md. Estas tarifas vienen de fuentes de
+// terceros (proveedores BSP); confirmar contra la tarifa oficial de Meta.
+// Fuente de la franquicia y del recargo: documentación de Kapso, consultada
+// el 12/11/2026 (docs/whatsapp/pricing-faq y platform/tech-providers/billing).
 //
 // Excepción no modelada: conversaciones que arrancan desde un anuncio
 // Click-to-WhatsApp entran gratis (visto en datos reales de Kapso: el
@@ -27,17 +30,28 @@ export const TARIFAS_META_CHILE_USD = {
   service: 0.02,
 } as const;
 
-/** Antes del 01/10/2026 las respuestas libres son gratis. */
-export const FECHA_CAMBIO_SERVICE = new Date("2026-10-01T00:00:00-04:00");
+/** Meta regala 1.000 mensajes de servicio entregados por número de negocio al
+ *  mes, sin acumulación (documentación de Kapso, "Pricing"). Aplica a las
+ *  respuestas del agente, no a las plantillas (recordatorios). La calculadora
+ *  asume UN número por cliente. Meta decide después de la entrega cuáles
+ *  mensajes caen dentro del beneficio, así que es una estimación. */
+export const FRANQUICIA_SERVICE_GRATIS = 1000;
+
+/** Recargo de la plataforma de pago (Kapso): 5% de margen cambiario cuando la
+ *  cuenta de WhatsApp factura en una moneda distinta de USD, o 5% de
+ *  facturación gestionada. Se aplica a todo el gasto de Meta. Se incluye por
+ *  prudencia mientras no se confirme en qué moneda factura la cuenta; si
+ *  factura en USD directo, poner 0. */
+export const RECARGO_PLATAFORMA = 0.05;
 
 export interface EstimacionMeta {
   respuestas: number;
   recordatorios: number;
-  costoRespuestasHoy: number;
-  costoRespuestasDesdeOctubre: number;
+  respuestasGratis: number;
+  costoRespuestas: number;
   costoRecordatorios: number;
-  totalHoy: number;
-  totalDesdeOctubre: number;
+  recargo: number;
+  total: number;
 }
 
 export function estimarCostoMeta(
@@ -49,17 +63,20 @@ export function estimarCostoMeta(
   const respuestas = Math.max(conversacionesMes, 0) * Math.max(respuestasPorConversacion, 0);
   const recordatorios = Math.max(recordatoriosMes, 0);
 
-  const costoRespuestasHoy = 0; // gratis hasta el 30/09/2026
-  const costoRespuestasDesdeOctubre = respuestas * TARIFAS_META_CHILE_USD.service;
+  const respuestasGratis = Math.min(respuestas, FRANQUICIA_SERVICE_GRATIS);
+  const costoRespuestas =
+    (respuestas - respuestasGratis) * TARIFAS_META_CHILE_USD.service;
   const costoRecordatorios = recordatorios * TARIFAS_META_CHILE_USD[categoriaRecordatorio];
+  const subtotal = costoRespuestas + costoRecordatorios;
+  const recargo = subtotal * RECARGO_PLATAFORMA;
 
   return {
     respuestas,
     recordatorios,
-    costoRespuestasHoy,
-    costoRespuestasDesdeOctubre,
+    respuestasGratis,
+    costoRespuestas,
     costoRecordatorios,
-    totalHoy: costoRespuestasHoy + costoRecordatorios,
-    totalDesdeOctubre: costoRespuestasDesdeOctubre + costoRecordatorios,
+    recargo,
+    total: subtotal + recargo,
   };
 }

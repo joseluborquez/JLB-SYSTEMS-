@@ -28,9 +28,10 @@ export default function CalculadoraMeta() {
         Calculadora de mensajes de Meta
       </p>
       <p className="mt-1.5 text-sm leading-relaxed text-muted">
-        Tarifas de Chile, a costo, sin recargo mío. Las respuestas del agente
-        son gratis hasta el 30/09/2026 — desde el 1 de octubre Meta las cobra
-        igual que a los recordatorios.
+        Tarifas de Chile, a costo, sin recargo mío. Meta cobra por mensaje
+        enviado, incluidas las respuestas del agente dentro de la ventana de
+        24 horas, pero regala los primeros 1.000 mensajes de respuesta de
+        cada número al mes.
       </p>
 
       <div className="mt-6 border-t border-border pt-6">
@@ -90,27 +91,22 @@ export default function CalculadoraMeta() {
         </div>
       </div>
 
-      <div className="mt-6 grid gap-4 border-t border-border pt-6 sm:grid-cols-2">
-        <div>
-          <p className="text-xs text-dim uppercase tracking-[0.02em]">Hoy</p>
-          <p className="font-mono text-xl tracking-[-0.02em] text-fg">
-            {formatoUSD(estimacion.totalHoy)}
-            <span className="ml-1 font-sans text-xs text-muted">USD/mes</span>
-          </p>
-        </div>
-        <div>
-          <p className="text-xs text-dim uppercase tracking-[0.02em]">Desde 01/10/2026</p>
-          <p className="font-mono text-xl tracking-[-0.02em] text-fg">
-            {formatoUSD(estimacion.totalDesdeOctubre)}
-            <span className="ml-1 font-sans text-xs text-muted">USD/mes</span>
-          </p>
-        </div>
+      <div className="mt-6 border-t border-border pt-6">
+        <p className="font-mono text-2xl tracking-[-0.02em] text-fg">
+          {formatoUSD(estimacion.total)}
+          <span className="ml-1 font-sans text-sm text-muted">USD/mes estimado</span>
+        </p>
+        <p className="mt-1.5 text-xs leading-relaxed text-dim">
+          Descuenta {estimacion.respuestasGratis.toLocaleString("es-CL")} respuestas
+          gratis del mes e incluye un 5% de cargo de la plataforma de pago
+          (conversión de moneda).
+        </p>
       </div>
 
       <p className="mt-4 text-xs leading-relaxed text-dim">
         Asume ~{RESPUESTAS_POR_CONVERSACION_DEFAULT} respuestas del agente por
-        conversación. Tarifa oficial de Meta para el cambio de octubre
-        pendiente de confirmación final — este valor puede ajustarse.
+        conversación y un solo número de WhatsApp. Si Meta cambia sus tarifas,
+        este valor se ajusta.
       </p>
 
       <p className="mt-2 text-xs leading-relaxed text-dim">

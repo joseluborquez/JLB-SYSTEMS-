@@ -230,7 +230,8 @@ export default function Planes() {
               Aparte de la mensualidad corre el{" "}
               <span className="text-fg">consumo del mes</span>: el modelo de IA
               que elijas, mensajes de Meta e integraciones. Va a costo, sin
-              recargo mío, en la misma boleta.
+              recargo mío, en la misma boleta. En los mensajes de Meta se suma
+              el 5% de cargo de la plataforma de pago.
             </p>
 
             <p className="mt-4 text-sm leading-relaxed text-muted">
@@ -281,8 +282,8 @@ export default function Planes() {
             cambio del día de facturación.
           </p>
           <p>
-            Los precios pueden ajustarse si Meta modifica sus tarifas a partir
-            de octubre 2026. Te aviso con un mes de anticipación.
+            Los precios pueden ajustarse si Meta modifica sus tarifas. Te aviso
+            con un mes de anticipación.
           </p>
         </div>
       </div>
