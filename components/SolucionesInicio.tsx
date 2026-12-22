@@ -1,55 +1,56 @@
 import Link from "next/link";
-import Eyebrow, { IconoCapas } from "@/components/Eyebrow";
+import { config } from "@/lib/config";
 import { modulos } from "@/lib/modulos";
-import { btnPrimary, cardFlujo, container, heading, section } from "@/lib/ui";
+import { btnSecondary, container, heading, section } from "@/lib/ui";
 
 export default function SolucionesInicio() {
   return (
     <section id="soluciones" className={section}>
       <div className={container}>
-        <Eyebrow icono={IconoCapas}>Soluciones</Eyebrow>
-
-        <h2 className={`${heading} mt-4 max-w-3xl`}>
-          Lo que armamos,{" "}
-          <span className="text-muted">según lo que necesites.</span>
+        <h2 className={`${heading} max-w-3xl`}>
+          Cómo te ayudamos,{" "}
+          <span className="text-muted">según lo que te pasa.</span>
         </h2>
-        <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted">
-          Los módulos salen de una auditoría o de una necesidad que ya tienes
-          clara, y cada uno incluye la capacitación para que tu equipo lo
-          domine.
-        </p>
 
-        <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-6">
-          {modulos.map((modulo, i) => (
-            <div
+        <ul className="mt-12 divide-y divide-border border-y border-border">
+          {modulos.map((modulo) => (
+            <li
               key={modulo.id}
-              className={`${cardFlujo} flex flex-col bg-surface p-6 ${
-                // 5 módulos: 3 arriba y 2 abajo, sin huecos.
-                i < 3 ? "lg:col-span-2" : "lg:col-span-3"
-              } ${i === modulos.length - 1 ? "md:col-span-2" : ""}`}
+              className="grid gap-3 py-7 md:grid-cols-2 md:gap-12"
             >
-              <p className="text-sm leading-snug text-dim">
-                <span className="font-mono text-xs">Si te pasa</span>{" "}
-                <span className="text-muted">&ldquo;{modulo.dolor}&rdquo;</span>
+              <p className="text-base leading-relaxed text-muted">
+                &ldquo;{modulo.dolor}&rdquo;
               </p>
-              <h3 className="mt-4 text-base font-medium tracking-[-0.01em] text-fg">
-                {modulo.nombre}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted">
-                {modulo.resumen}
-              </p>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-dim">
-                {modulo.cuandoConviene}
-              </p>
-              {modulo.href ? (
-                <div className="mt-5 border-t border-border pt-5">
-                  <Link href={modulo.href} className={btnPrimary}>
+              <div>
+                <h3 className="text-lg font-medium tracking-[-0.01em] text-fg">
+                  {modulo.nombre}
+                </h3>
+                <p className="mt-1 text-base leading-relaxed text-muted">
+                  {modulo.resumen}
+                </p>
+                {modulo.href ? (
+                  <Link
+                    href={modulo.href}
+                    className={`${btnSecondary} mt-5`}
+                  >
                     Ver demo y planes
                   </Link>
-                </div>
-              ) : null}
-            </div>
+                ) : null}
+              </div>
+            </li>
           ))}
+        </ul>
+
+        <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
+          <p className="text-base text-muted">¿Ya sabes qué necesitas?</p>
+          <a
+            href={config.calendario}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={btnSecondary}
+          >
+            Partir directo, sin auditoría
+          </a>
         </div>
       </div>
     </section>

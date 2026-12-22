@@ -18,9 +18,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const titulo = "JLB Systems — Auditoría de flujos con IA para tu negocio";
+const titulo = "JLB Systems — Implementación de IA para empresas";
 const descripcion =
-  "Convierte tus procesos manuales en sistemas con IA que tu equipo domina. Conectamos las herramientas que ya usas, automatizamos lo repetitivo y capacitamos a tu equipo.";
+  "Pon la IA a trabajar en tu empresa, en los procesos donde de verdad sirve. Revisamos cómo trabaja tu equipo, implementamos la IA donde conviene y los dejamos capacitados para usarla.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.jlbsystems.cl"),
@@ -36,13 +36,13 @@ export const metadata: Metadata = {
     siteName: "JLB Systems",
     locale: "es_CL",
     type: "website",
-    images: [{ url: "/og/default.png", width: 1200, height: 630 }],
+    images: [{ url: "/og/portada.png", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: titulo,
     description: descripcion,
-    images: ["/og/default.png"],
+    images: ["/og/portada.png"],
   },
 };
 

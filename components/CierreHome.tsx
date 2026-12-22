@@ -13,8 +13,8 @@ export default function CierreHome() {
           Conversemos 30 minutos y definimos por dónde empezar.
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted">
-          Si ya sabes qué necesitas, lo vemos. Si no, partimos con una
-          auditoría de flujos.
+          Cuéntanos cómo trabaja tu equipo hoy. Si ya sabes qué necesitas,
+          partimos por ahí.
         </p>
 
         <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">

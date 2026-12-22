@@ -1,6 +1,6 @@
 import Faq from "@/components/Faq";
 import TarjetaPerfil from "@/components/TarjetaPerfil";
-import { faqsAuditoria } from "@/lib/auditoria";
+import { preguntas } from "@/lib/portada";
 import { container, heading, section } from "@/lib/ui";
 
 // Quién está detrás y preguntas frecuentes, en una sola sección.
@@ -25,7 +25,7 @@ export default function QuienYPreguntas() {
           Preguntas frecuentes
         </h3>
         <div className="mt-6 max-w-3xl">
-          <Faq items={faqsAuditoria} />
+          <Faq items={preguntas} />
         </div>
       </div>
     </section>

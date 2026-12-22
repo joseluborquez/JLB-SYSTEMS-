@@ -16,10 +16,10 @@ export interface Modulo {
 export const modulos: Modulo[] = [
   {
     id: "ia-equipo",
-    dolor: "Mi equipo pierde horas en tareas repetitivas y de mucho texto.",
+    dolor: "Queremos usar IA y no sabemos por dónde partir.",
     nombre: "IA para el equipo",
     resumen:
-      "Claude u otro modelo conectado a tus herramientas, como cerebro central que automatiza lo repetitivo.",
+      "Conectamos Claude u otra IA a tus herramientas y capacitamos a tu equipo con sus propias tareas.",
     cuandoConviene: "Hay tareas de oficina repetitivas o con mucho texto.",
   },
   {
@@ -27,7 +27,7 @@ export const modulos: Modulo[] = [
     dolor: "Los datos se copian a mano de una herramienta a otra.",
     nombre: "Integraciones",
     resumen:
-      "Conecta agentes y automatizaciones al CRM, ERP, agenda o planillas.",
+      "Conectamos tus sistemas para que cada dato se escriba una sola vez.",
     cuandoConviene:
       "El equipo ya usa herramientas que funcionan y conviene conectar.",
   },
@@ -36,14 +36,14 @@ export const modulos: Modulo[] = [
     dolor: "Ninguna herramienta resuelve mi proceso.",
     nombre: "Plataformas a medida",
     resumen:
-      "Software propio para un proceso que ninguna herramienta resuelve.",
+      "Construimos un sistema propio, hecho para tu forma de trabajar.",
     cuandoConviene: "La auditoría descarta las alternativas existentes.",
   },
   {
     id: "agente-whatsapp",
     dolor: "Se me escapan consultas y ventas por responder tarde.",
     nombre: "Agentes de WhatsApp con IA",
-    resumen: "Responde, califica, agenda y hace seguimiento.",
+    resumen: "Un agente responde, agenda y hace seguimiento a cualquier hora.",
     cuandoConviene:
       "Hay consultas repetidas o leads que se enfrían por respuesta lenta.",
     href: "/soluciones/agentes-whatsapp",
@@ -53,7 +53,7 @@ export const modulos: Modulo[] = [
     dolor:
       "Tengo un producto que funciona y no me llegan suficientes clientes.",
     nombre: "Campañas Meta Ads",
-    resumen: "Atrae leads de clic a WhatsApp, medidos por origen.",
+    resumen: "Llevamos personas interesadas a tu WhatsApp y medimos de dónde llega cada una.",
     cuandoConviene:
       "Hay producto validado y capacidad para atender más demanda.",
   },

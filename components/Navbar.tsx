@@ -9,10 +9,10 @@ import { container } from "@/lib/ui";
 // Portada única: los enlaces saltan a sus secciones. Casos tiene su propia
 // página (con el detalle de cada proyecto).
 const enlaces = [
-  { href: "/#como-funciona", texto: "Cómo funciona" },
+  { href: "/#como-funciona", texto: "Cómo trabajamos" },
+  { href: "/#auditoria", texto: "Auditoría real" },
   { href: "/#soluciones", texto: "Soluciones" },
   { href: "/casos", texto: "Casos" },
-  { href: "/#preguntas", texto: "Preguntas" },
 ];
 
 export default function Navbar() {
@@ -31,7 +31,7 @@ export default function Navbar() {
         </Link>
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
-          <nav className="hidden items-center gap-1.5 md:flex">
+          <nav className="hidden items-center gap-1.5 lg:flex">
             {enlaces.map((enlace) => (
               <Link
                 key={enlace.href}
@@ -60,7 +60,7 @@ export default function Navbar() {
             onClick={() => setAbierto((v) => !v)}
             aria-label={abierto ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={abierto}
-            className="flex size-8 shrink-0 items-center justify-center rounded-md text-fg transition-colors duration-150 hover:bg-surface md:hidden"
+            className="flex size-8 shrink-0 items-center justify-center rounded-md text-fg transition-colors duration-150 hover:bg-surface lg:hidden"
           >
             {abierto ? (
               <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" aria-hidden="true">
@@ -76,7 +76,7 @@ export default function Navbar() {
       </div>
 
       {abierto ? (
-        <nav className="border-t border-border bg-bg md:hidden">
+        <nav className="border-t border-border bg-bg lg:hidden">
           <div className={`${container} flex flex-col py-2`}>
             {enlaces.map((enlace) => (
               <Link

@@ -12,7 +12,7 @@ import { btnPrimary } from "@/lib/ui";
 // a la lista de casos.
 const destinos: Record<string, { href: string; texto: string }> = {
   casos: { href: "/casos", texto: "Volver a casos" },
-  resenas: { href: "/#resenas", texto: "Volver a las reseñas" },
+  resenas: { href: "/casos#resenas", texto: "Volver a las reseñas" },
   inicio: { href: "/#casos", texto: "Volver al inicio" },
 };
 
