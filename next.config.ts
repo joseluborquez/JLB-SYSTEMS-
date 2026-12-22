@@ -18,6 +18,15 @@ const nextConfig: NextConfig = {
       { source: "/recursos", destination: "/", permanent: false },
     ];
   },
+  // Rutas en inglés que buscan los agentes de IA: muestran la misma página,
+  // con la URL en español como canónica (ver lib/institucional.ts).
+  async rewrites() {
+    return [
+      { source: "/about", destination: "/nosotros" },
+      { source: "/contact", destination: "/contacto" },
+      { source: "/privacy", destination: "/privacidad" },
+    ];
+  },
   images: {
     remotePatterns: [
       {

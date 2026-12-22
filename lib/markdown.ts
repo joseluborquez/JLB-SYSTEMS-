@@ -1,4 +1,8 @@
 import { BASE_URL, config } from "@/lib/config";
+import {
+  paginasInstitucionales,
+  type PaginaInstitucional,
+} from "@/lib/institucional";
 import { modulos, nombreModulo } from "@/lib/modulos";
 import { cicloCompleto, tramos } from "@/lib/planes";
 import {
@@ -26,6 +30,9 @@ const paginas = lista([
   `[Portada](${BASE_URL}/): qué hacemos, cómo trabajamos y preguntas frecuentes`,
   `[Agentes de WhatsApp con IA](${BASE_URL}/soluciones/agentes-whatsapp): qué hacen, planes y precios`,
   `[Casos](${BASE_URL}/casos): proyectos realizados`,
+  ...paginasInstitucionales.map(
+    (p) => `[${p.nombre}](${BASE_URL}${p.ruta}): ${p.descripcion}`,
+  ),
 ]);
 
 function portada() {
@@ -123,6 +130,24 @@ function caso(p: Proyecto) {
   );
 }
 
+const absoluta = (href: string) =>
+  href.startsWith("/") ? `${BASE_URL}${href}` : href;
+
+function institucional(p: PaginaInstitucional) {
+  return unir(
+    `# ${p.titulo}`,
+    p.descripcion,
+    ...p.secciones.flatMap((s) => [
+      `## ${s.titulo}`,
+      ...(s.parrafos ?? []),
+      ...(s.puntos ? [lista(s.puntos)] : []),
+      ...(s.enlaces
+        ? [lista(s.enlaces.map((e) => `[${e.texto}](${absoluta(e.href)})`))]
+        : []),
+    ]),
+  );
+}
+
 const resena = () =>
   unir(
     "# Dejar una reseña",
@@ -136,6 +161,10 @@ export function markdownDe(ruta: string): string | null {
   if (limpia === "/casos") return casos();
   if (limpia === "/soluciones/agentes-whatsapp") return agentesWhatsapp();
   if (limpia === "/resena") return resena();
+  const pagina = paginasInstitucionales.find(
+    (p) => limpia === p.ruta || limpia === p.alias,
+  );
+  if (pagina) return institucional(pagina);
   const proyecto = proyectos.find((p) => limpia === `/casos/${p.id}`);
   return proyecto ? caso(proyecto) : null;
 }

@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { config } from "@/lib/config";
+import { paginasInstitucionales } from "@/lib/institucional";
 import { container } from "@/lib/ui";
 
 export default function Footer() {
@@ -17,6 +19,18 @@ export default function Footer() {
             {config.marca}
           </span>
         </a>
+
+        <nav aria-label="Empresa" className="flex flex-wrap gap-x-6 gap-y-2">
+          {paginasInstitucionales.map((p) => (
+            <Link
+              key={p.ruta}
+              href={p.ruta}
+              className="text-sm text-muted transition-colors duration-150 hover:text-fg"
+            >
+              {p.nombre}
+            </Link>
+          ))}
+        </nav>
 
         <div className="flex flex-col gap-1 sm:items-end">
           <a

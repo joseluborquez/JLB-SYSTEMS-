@@ -25,6 +25,11 @@ export const config = {
   calendario: "https://calendar.app.google/Ghy5FAQNQyLqrKQL7",
   /** Razón social completa: footer, agente del demo. */
   empresa: "JLB Systems SpA",
+  direccion: {
+    calle: "Pucatué s/n",
+    comuna: "Chonchi",
+    region: "Los Lagos",
+  },
   /** Marca sin la forma legal: navbar y footer. */
   marca: "JLB Systems",
   email: "nocodejose@gmail.com",

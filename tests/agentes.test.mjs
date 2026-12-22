@@ -36,6 +36,12 @@ const rutas = [
   "/casos/dilogic",
   "/soluciones/agentes-whatsapp",
   "/resena",
+  "/nosotros",
+  "/contacto",
+  "/privacidad",
+  "/about",
+  "/contact",
+  "/privacy",
 ];
 
 for (const ruta of rutas) {
@@ -98,6 +104,32 @@ test("la portada incluye JSON-LD válido y URL canónica", async () => {
   const org = datos.find((d) => d["@type"] === "Organization");
   assert.equal(org.name, "JLB Systems");
   assert.ok(org.url && org.description);
+  assert.equal(org.address["@type"], "PostalAddress");
+  assert.ok(org.address.streetAddress && org.address.addressLocality);
+  const contacto = await (await pedir("/contacto", "text/html")).text();
+  assert.ok(contacto.includes(org.address.streetAddress));
+  assert.ok(org.email && org.telephone && org.contactPoint.contactType);
+  assert.ok(org.knowsAbout.length > 0);
   assert.ok(datos.some((d) => d["@type"] === "WebSite"));
   assert.match(html, /rel="canonical" href="https:\/\/www\.jlbsystems\.cl\/?"/);
+});
+
+test("Nosotros, Contacto y Privacidad tienen contenido y URL canónica", async () => {
+  const pares = [
+    ["/about", "/nosotros"],
+    ["/contact", "/contacto"],
+    ["/privacy", "/privacidad"],
+  ];
+  const portada = await (await pedir("/", "text/html")).text();
+  for (const [alias, ruta] of pares) {
+    assert.ok(portada.includes(`href="${ruta}"`), `falta el enlace a ${ruta}`);
+    const html = await (await pedir(alias, "text/html")).text();
+    const texto = html
+      .match(/<main.*?<\/main>/s)[0]
+      .replace(/<script.*?<\/script>/gs, "")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/\s+/g, " ");
+    assert.ok(texto.length > 500, `${alias}: ${texto.length} caracteres`);
+    assert.ok(html.includes(`href="https://www.jlbsystems.cl${ruta}"`));
+  }
 });

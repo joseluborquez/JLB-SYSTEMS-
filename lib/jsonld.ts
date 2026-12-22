@@ -3,7 +3,7 @@ import { modulos } from "@/lib/modulos";
 import { hero } from "@/lib/portada";
 
 // Datos estructurados de la portada (schema.org). Solo hechos que el sitio ya
-// muestra: sin dirección, calificaciones ni perfiles que no estén confirmados.
+// muestra: sin calificaciones ni perfiles que no estén confirmados.
 export const jsonLdOrganizacion = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -14,6 +14,21 @@ export const jsonLdOrganizacion = {
   description: `Implementación de IA para empresas. ${hero.descripcion}`,
   image: `${BASE_URL}/og/portada.png`,
   email: config.email,
+  telephone: `+${config.numero}`,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: config.direccion.calle,
+    addressLocality: config.direccion.comuna,
+    addressRegion: config.direccion.region,
+    addressCountry: "CL",
+  },
+  // Términos que también aparecen en la portada.
+  knowsAbout: [
+    "Agentes de WhatsApp con IA",
+    "Implementación de IA para empresas",
+    "Integraciones",
+    "Plataformas a medida",
+  ],
   founder: { "@type": "Person", name: config.persona },
   contactPoint: {
     "@type": "ContactPoint",
