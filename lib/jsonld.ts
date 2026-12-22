@@ -3,7 +3,7 @@ import { modulos } from "@/lib/modulos";
 import { hero } from "@/lib/portada";
 
 // Datos estructurados de la portada (schema.org). Solo hechos que el sitio ya
-// muestra: sin calificaciones ni perfiles que no estén confirmados.
+// muestra: sin calificaciones ni datos que no estén confirmados.
 export const jsonLdOrganizacion = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -13,6 +13,7 @@ export const jsonLdOrganizacion = {
   url: BASE_URL,
   description: `Implementación de IA para empresas. ${hero.descripcion}`,
   image: `${BASE_URL}/og/portada.png`,
+  sameAs: config.redes.map((r) => r.href),
   email: config.email,
   telephone: `+${config.numero}`,
   address: {
@@ -29,7 +30,11 @@ export const jsonLdOrganizacion = {
     "Integraciones",
     "Plataformas a medida",
   ],
-  founder: { "@type": "Person", name: config.persona },
+  founder: {
+    "@type": "Person",
+    name: config.persona,
+    sameAs: [config.linkedin],
+  },
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "sales",

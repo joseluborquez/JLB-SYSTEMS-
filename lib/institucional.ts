@@ -60,6 +60,8 @@ export const nosotros: PaginaInstitucional = {
       enlaces: [
         { texto: "Ver casos y reseñas", href: "/casos" },
         { texto: "Contacto", href: "/contacto" },
+        ...config.redes,
+        { texto: "LinkedIn", href: config.linkedin },
       ],
     },
   ],

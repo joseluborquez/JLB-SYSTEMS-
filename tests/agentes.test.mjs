@@ -110,6 +110,10 @@ test("la portada incluye JSON-LD válido y URL canónica", async () => {
   assert.ok(contacto.includes(org.address.streetAddress));
   assert.ok(org.email && org.telephone && org.contactPoint.contactType);
   assert.ok(org.knowsAbout.length > 0);
+  const nosotros = await (await pedir("/nosotros", "text/html")).text();
+  for (const perfil of [...org.sameAs, ...org.founder.sameAs]) {
+    assert.ok(nosotros.includes(`href="${perfil}"`), `falta ${perfil}`);
+  }
   assert.ok(datos.some((d) => d["@type"] === "WebSite"));
   assert.match(html, /rel="canonical" href="https:\/\/www\.jlbsystems\.cl\/?"/);
 });

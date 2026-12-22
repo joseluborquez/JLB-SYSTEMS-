@@ -34,6 +34,13 @@ export const config = {
   marca: "JLB Systems",
   email: "nocodejose@gmail.com",
   persona: "José Luis Bórquez",
+  /** Perfiles oficiales. */
+  redes: [
+    { texto: "Instagram", href: "https://www.instagram.com/joseagentes.ia/" },
+    { texto: "TikTok", href: "https://www.tiktok.com/@jlborquez" },
+  ],
+  /** Perfil personal del fundador. */
+  linkedin: "https://www.linkedin.com/in/jlborquez",
 
   // Nombres PROVISORIOS de la oferta. Cuando estén los definitivos se
   // cambian acá y se propagan a todo el sitio.
