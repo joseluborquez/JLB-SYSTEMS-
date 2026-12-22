@@ -5,18 +5,13 @@ import CalculadoraIA from "@/components/CalculadoraIA";
 import CalculadoraMeta from "@/components/CalculadoraMeta";
 
 // Cuatro tramos, definidos por LO QUE HACE el agente, no por volumen.
-// Conversaciones ilimitadas en los tres — antes había tope + cobro extra
-// por conversación, pero eso protegía un costo de IA que absorbía yo. Ahora
-// el consumo de IA va a costo del cliente (ver CalculadoraIA), así que un
-// tope ya no protege ningún margen: solo sería una restricción artificial.
+// Conversaciones ilimitadas en los tres: el consumo de IA va a costo del
+// cliente (ver CalculadoraIA).
 //
-// Implementación pareja en $300 + IVA en los tres tramos con precio fijo,
-// divisible en las primeras 3 mensualidades con contrato mínimo de 3 meses
-// — la ventana de contrato coincide con lo que toma recuperar el costo real
-// de implementación vía margen mensual.
+// Implementación por tramo: $300 / $450 / $650 + IVA, divisible en las
+// primeras 3 mensualidades con contrato mínimo de 3 meses.
 //
-// Los valores salen del modelo en COSTOS.md del repo del CRM. Si cambias uno
-// acá, cambia también el prompt del agente: cita los precios de memoria.
+// Si cambias un precio acá, cambia también el prompt del agente de WhatsApp.
 const tramos = [
   {
     nombre: "Básico",
@@ -34,7 +29,7 @@ const tramos = [
   },
   {
     nombre: "Responde y agenda",
-    implementacion: "$300",
+    implementacion: "$450",
     mensualidad: "$220",
     para: "Negocios que pierden clientes por no contestar a tiempo.",
     incluye: [
@@ -47,7 +42,7 @@ const tramos = [
   },
   {
     nombre: "Integrado",
-    implementacion: "$300",
+    implementacion: "$650",
     mensualidad: "$390",
     para: "Negocios con sistemas propios donde el agente tiene que operar.",
     incluye: [
