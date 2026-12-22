@@ -6,6 +6,7 @@ import EfectoCtas from "@/components/EfectoCtas";
 import EfectoTarjetas from "@/components/EfectoTarjetas";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
+import { hero } from "@/lib/portada";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -19,8 +20,7 @@ const geistMono = Geist_Mono({
 });
 
 const titulo = "JLB Systems — Implementación de IA para empresas";
-const descripcion =
-  "Pon la IA a trabajar en tu empresa, en los procesos donde de verdad sirve. Revisamos cómo trabaja tu equipo, implementamos la IA donde conviene y los dejamos capacitados para usarla.";
+const descripcion = `${hero.titulo} ${hero.tituloSecundario} ${hero.descripcion}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.jlbsystems.cl"),

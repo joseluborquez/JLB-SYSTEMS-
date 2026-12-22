@@ -20,6 +20,7 @@ export async function generateMetadata({
   if (!proyecto) return {};
   return {
     title: proyecto.nombre,
+    alternates: { canonical: `/casos/${proyecto.id}` },
     description: proyecto.descripcion,
   };
 }

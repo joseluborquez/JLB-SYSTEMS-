@@ -1,6 +1,7 @@
 import BotonAgenda from "@/components/BotonAgenda";
 import DibujoHero from "@/components/DibujoHero";
 import Reticula from "@/components/Reticula";
+import { hero } from "@/lib/portada";
 import { btnSecondary, container } from "@/lib/ui";
 
 export default function HeroInicio() {
@@ -13,14 +14,13 @@ export default function HeroInicio() {
       >
         <div>
           <h1 className="text-[clamp(1.9rem,4.2vw,3.5rem)] font-medium leading-[1.06] tracking-[-0.04em] text-balance text-fg">
-            Pon la IA a trabajar en tu empresa,{" "}
+            {hero.titulo}{" "}
             <span className="text-muted">
-              en los procesos donde de verdad sirve.
+              {hero.tituloSecundario}
             </span>
           </h1>
           <p className="mt-7 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-            Revisamos cómo trabaja tu equipo, implementamos la IA donde conviene
-            y los dejamos capacitados para usarla.
+            {hero.descripcion}
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <BotonAgenda />

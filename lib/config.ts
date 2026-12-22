@@ -1,4 +1,7 @@
 // Constantes editables del sitio.
+
+/** Producción redirige jlbsystems.cl a www: la URL canónica es esta. */
+export const BASE_URL = "https://www.jlbsystems.cl";
 //
 // El número va una sola vez, en formato internacional sin + ni espacios ni
 // guiones. Los links de WhatsApp se arman a partir de él.

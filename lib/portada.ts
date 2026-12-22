@@ -1,6 +1,13 @@
 // Contenido de la portada. Sin precios: el valor de la auditoría se define en
 // la conversación de 30 minutos.
 
+export const hero = {
+  titulo: "Pon la IA a trabajar en tu empresa,",
+  tituloSecundario: "en los procesos donde de verdad sirve.",
+  descripcion:
+    "Revisamos cómo trabaja tu equipo, implementamos la IA donde conviene y los dejamos capacitados para usarla.",
+};
+
 export const pasosTrabajo = [
   {
     titulo: "Entrevistamos",
@@ -27,6 +34,10 @@ export const pasosTrabajo = [
 // Auditoría real y anónima: solo datos generales. Es una auditoría, no una
 // implementación: no agregar resultados hasta que estén medidos.
 export const auditoriaReal = {
+  resumen:
+    "Una empresa de servicios acuícolas del sur de Chile nos buscó para capacitarse en IA. Partimos por revisar cómo trabajaba: salieron 21 mejoras, y 15 las pidió su propio equipo.",
+  noAutomatizar:
+    "La atención a los trabajadores y la comunicación con los equipos en terreno: dependen del trato entre personas.",
   cifras: [
     { valor: "7", texto: "áreas revisadas" },
     { valor: "10", texto: "entrevistas" },

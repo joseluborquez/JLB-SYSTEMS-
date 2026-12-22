@@ -12,6 +12,7 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Casos",
+  alternates: { canonical: "/casos" },
   description:
     "Proyectos reales de JLB Systems: agentes de WhatsApp, integraciones y plataformas a medida, con la situación inicial, lo implementado y el resultado.",
 };

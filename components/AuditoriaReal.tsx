@@ -29,7 +29,14 @@ function Barra({
 }
 
 export default function AuditoriaReal() {
-  const { cifras, extracto, impactoMaximo, esfuerzoMaximo } = auditoriaReal;
+  const {
+    resumen,
+    noAutomatizar,
+    cifras,
+    extracto,
+    impactoMaximo,
+    esfuerzoMaximo,
+  } = auditoriaReal;
 
   return (
     <section id="auditoria" className={section}>
@@ -38,9 +45,7 @@ export default function AuditoriaReal() {
           Así se ve una auditoría real.
         </h2>
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted">
-          Una empresa de servicios acuícolas del sur de Chile nos buscó para
-          capacitarse en IA. Partimos por revisar cómo trabajaba: salieron 21
-          mejoras, y 15 las pidió su propio equipo.
+          {resumen}
         </p>
 
         <dl className="mt-12 grid grid-cols-2 gap-8 lg:grid-cols-4">
@@ -86,8 +91,7 @@ export default function AuditoriaReal() {
               Y dos procesos que recomendamos no automatizar
             </p>
             <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted">
-              La atención a los trabajadores y la comunicación con los equipos
-              en terreno: dependen del trato entre personas.
+              {noAutomatizar}
             </p>
           </div>
         </div>

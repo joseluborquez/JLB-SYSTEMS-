@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
+import { BASE_URL } from "@/lib/config";
 import { proyectos } from "@/lib/proyectos";
-
-const BASE_URL = "https://www.jlbsystems.cl";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
