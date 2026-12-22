@@ -49,10 +49,12 @@ for (const ruta of rutas) {
     const html = await pedir(ruta, "text/html");
     assert.equal(html.status, 200);
     assert.match(tipo(html), /^text\/html/);
-    // `next start` reemplaza Vary en el HTML; se exige solo en el despliegue.
-    if (process.env.BASE_URL) {
-      assert.ok(varia(html), "falta Vary: Accept en HTML");
-    }
+    // El HTML no lleva Vary: Accept (Vercel y Next fijan esa cabecera en las
+    // páginas estáticas), así que no debe quedar guardado en cachés ajenas.
+    assert.match(
+      html.headers.get("cache-control") ?? "",
+      process.env.BASE_URL ? /max-age=0/ : /./,
+    );
     assert.match(await html.text(), /<html/);
   });
 }

@@ -18,23 +18,6 @@ const nextConfig: NextConfig = {
       { source: "/recursos", destination: "/", permanent: false },
     ];
   },
-  // La misma URL responde HTML o Markdown según Accept (ver proxy.ts). Se
-  // repiten los valores que Next ya usa para no perderlos. `next start` pisa
-  // esta cabecera en el HTML: solo se puede comprobar en Vercel.
-  async headers() {
-    return [
-      {
-        source: "/((?!_next/|_vercel/|.*\\.[^/]+$).*)",
-        headers: [
-          {
-            key: "Vary",
-            value:
-              "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept",
-          },
-        ],
-      },
-    ];
-  },
   images: {
     remotePatterns: [
       {
